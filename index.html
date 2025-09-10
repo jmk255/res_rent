@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>반응형 예제</title>
+  <script src="https://kit.fontawesome.com/632d3e2496.js" crossorigin="anonymous"></script>
+  <link href="css/style.css" rel="stylesheet">
+  <!--jquery라이브러리-->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script>
+    $(function(){
+      //토글버튼에 클릭이벤트 생성
+      $(".toggle").click(function(e){
+        e.preventDefault();//a요소의 링크기능을 제거
+        $(".gnb").slideToggle();
+      })
+      /*뷰포트의 넓이가 768px이상이면 gnb의 display를 flex로 설정하고 이하면 none으로 변경하는 구문*/
+      //브라우저의 크기가 변경되면 실행
+      $(window).on("resize", function(){
+        let wd = $(this).width();//브라우저의 넓이를 변수에 할당
+        //console.log(wd)
+        if(wd >= 768){
+          //브라우저의 넓이가 768px보다 크면 gnb를 표시
+          $(".gnb").css("display","flex")
+        }else{
+          //브라우저의 넓이가 768px보다 작으면 gnb를 제거
+          $(".gnb").css("display","none")
+        }
+      })
+
+      //login 버튼 클릭시 로그인폼 화면에 표시
+      $(".gnb button").click(function(){
+        //로그인폼을 화면에 표시
+        $(".login").show();
+      })
+      //close버튼 클릭시 로그인폼이 화면에서 제거
+      $(".close > button").click(function(){
+        //로그인폼을 화면에서 제거
+        $(".login").hide();
+      })
+    })
+  </script>  
+</head>
+<body>
+  <div class="login">
+    <div class="wrap">
+      <div class="close">
+        <button>&times;</button>
+      </div>
+      <form>
+        <p>
+          <label for="name">사용자명 또는 이메일 주소</label><br>
+          <input type="text" id="name" name="name">
+        </p>
+        <p>
+          <label for="pw">암호</label><br>
+          <input type="password" id="pw" name="pw">
+        </p>
+        <input type="submit" value="로그인">
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <nav>
+      <a class="toggle" href="#"><i class="fas fa-bars"></i></a> 
+      <div class="wrap">
+        <div class="logo"><a href="#">LOGO</a></div>
+        <ul class="gnb">
+          <li><a href="#">Buy</a></li>
+          <li><a href="#">Rent</a></li>
+          <li><a href="#">Sell</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><button type="button">Login</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section id="banner">
+    <h1 class="title">
+      <img src="img/title.png" alt="title">
+    </h1>
+    <div class="search">
+      <div class="wrap">
+        <p class="txt">WHAT ARE YOU LOOKING FOR?</p>
+        <p class="cog"><i class="fas fa-cog"></i></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contents">
+    <div class="wrap">
+      <article class="box">
+        <div class="pic"><img src="img/pic1.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic2.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic3.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic1.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic2.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic3.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic1.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic2.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+      <article class="box">
+        <div class="pic"><img src="img/pic3.jpg" alt="pic"></div>
+        <div class="txt">
+          <h2>Contrary to popular belief<br> Lorem Ipsum</h2>
+          <p>2 kitchens, 2 bed, 2 bath...</p>
+        </div>
+      </article>
+    </div>
+    <div class="btn">
+      <button type="button">VIEW MORE LISTINGS</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="menu">
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Appartements</a></li>
+          <li><a href="#">Houses</a></li>
+          <li><a href="#">Villas</a></li>
+          <li><a href="#">Mansions</a></li>
+          <li><a href="#">...</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">New York</a></li>
+          <li><a href="#">Los Anglos</a></li>
+          <li><a href="#">Miami</a></li>
+          <li><a href="#">Washington</a></li>
+          <li><a href="#">...</a></li>
+        </ul>
+      </div>
+      <div class="text">
+        <p class="txt">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Doloremque placeat velit harum, quod quidem necessitatibus? Laudantium quia repellat magnam quasi neque, eligendi cum, vel ducimus esse placeat saepe voluptates ipsam!</p>
+        <div class="icon">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-google-plus-g"></i></a>
+          <a href="#"><i class="fab fa-skype"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="author">
+      Copyright &copy; All Rights Reserved.
+    </div>
+  </footer>
+</body>
+</html>
